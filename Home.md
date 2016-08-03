@@ -1,0 +1,406 @@
+### Rest API 
+
+#### API commands
+to view a readable print out of a json list use:
+
+    A='var'.json()  **example A=list_public.json()
+    print json.dumps(a, indent=4)
+
+### API calls 
+
+* [login](#log-in)
+* [logout](#log-out)
+* [list public rooms](#list-public-rooms)
+* [list private rooms](#list-private-rooms)
+* [join room](#join-room) 
+* [leave room](#leave-room)
+* [retrieve messages](#retrieve-messages)
+* [send messages](#send-message)
+* [create private room](#create-private-room)
+* [create public room] (#create-public-room)
+* [create private message] (#create-private-message)
+* [remove a room](#remove-room)
+* [add user to room] (#add-user-to-room)
+* [create outgoing integrations] (#create-outgoing-integrations)
+* [remove outgoing integrations] (#remove-outgoing-integrations)
+* [list all integrations] (#list-all-integrations)
+* [list integrations for specific room] (#list-integrations-for-specific-room)
+
+### <b>example API calls</b>
+
+Example api call fill with example "data"
+ 
+### <b>log in:</b>
+
+```
+    request_login = requests.post('http://devbox-jgreen-rlabs:3000/api/login',{'password':'myPassword','user':'james'})
+```
+
+Aquire header information with:
+
+    request_login.json()
+    
+this return a dict:
+
+```
+    {u'status': u'success', u'data': {u'authToken': u'zj9UJ2sJ8dk8j264e9NKtSZ86xI5F36Ufe6TF1hRL2o', u'userId': u'5CudAzNnNYbwAQ99z'}}
+```
+
+### <b>log out:</b>
+
+to log out you need the user name and password returned from the log in call.
+see above for example.
+
+```
+    logOut = request.post('http://devbox-jgreen-rlabs:3000/api/logout', 
+        headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'zj9UJ2sJ8dk8j264e9NKtSZ86xI5F36Ufe6TF1hRL2o'})
+```
+
+    logOut.json() will return 
+
+```
+    {u'status': u'success', u'data': {u'message': u"You've been logged out!"}}
+```
+
+### <b>list public rooms:</b>
+
+```
+   list_public = requests.get('http://devbox-jgreen-rlabs:3000/api/publicRooms', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+
+```
+
+returns a dict structure. (2 rooms returned):
+
+
+```
+{
+    "status": "success", 
+    "rooms": [
+        {
+            "usernames": [
+                "james", 
+                "no", 
+                "ST", 
+                "jeff", 
+                "jeffers", 
+                "Joe", 
+                "fred"
+            ], 
+            "name": "general", 
+            "msgs": 4, 
+            "default": true, 
+            "lm": "2016-06-20T17:36:48.729Z", 
+            "ts": "2016-05-17T18:31:04.982Z", 
+            "t": "c", 
+            "_id": "GENERAL", 
+            "_updatedAt": "2016-07-27T23:32:18.863Z"
+        }, 
+        
+    ]
+}
+```
+
+
+### <b>list private rooms</b>
+
+    list_public = requests.get('http://devbox-jgreen-rlabs:3000/api/privateRooms', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+
+returns two rooms:
+
+
+```
+{
+    "status": "success", 
+    "rooms": [
+        {
+            "usernames": [
+                "ST", 
+                "jeff", 
+                "james"
+            ], 
+            "name": "room3", 
+            "msgs": 20, 
+            "lm": "2016-07-28T21:42:35.982Z", 
+            "ts": "2016-05-20T23:33:50.558Z", 
+            "u": {
+                "username": "james", 
+                "_id": "5CudAzNnNYbwAQ99z"
+            }, 
+            "t": "p", 
+            "_id": "DSJLWefvcqtXtoPaf", 
+            "_updatedAt": "2016-07-28T21:42:36.009Z"
+        }, 
+        {
+            "usernames": [
+                "jeff", 
+                "james", 
+                "ST"
+            ], 
+            "name": "room12", 
+            "msgs": 8, 
+            "lm": "2016-06-20T20:54:17.599Z", 
+            "ts": "2016-06-16T16:53:47.200Z", 
+            "u": {
+                "username": "james", 
+                "_id": "5CudAzNnNYbwAQ99z"
+            }, 
+            "t": "p", 
+            "_id": "6RzYpEMeirdu8jB6x"
+        } 
+    ]
+}
+```
+
+
+### <b>join room</b>
+
+to join a room you will need data returned from list public/private room to aquire room _id.
+ 
+
+    join = request.post(‘http://devbox-jgreen-rlabs:3000/api/rooms/6RzYpEMeirdu8jB6x(**room _id)/join’, headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}
+
+
+returns: ```{u'status': u'success'}```
+
+
+### <b>leave room</b>
+
+to leave a room you will need data returned from list public/private room to aquire room _id.
+
+    leave = requests.delete ('http://devbox-jgreen-rlabs:3000/api/rooms/fqyYezrWNsMjSY3Gq(**room -_id**)/leave', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+
+
+returns: ```{u'status': u'success'}```
+
+
+### <b>retrieve messages</b>
+
+to retrieve messages from a room you will need data returned from list public/private room to aquire room _id.
+
+    msg = requests.get('http://devbox-jgreen-rlabs:3000/api/rooms/6RzYpEMeirdu8jB6x(**room-id)/messages', headers={'X-User-Id':'nM7Gp8S6x7pFZvStJ','X-Auth-Token':'zLAh3sBW721D0XSGeafsRDFLRwwkqKqBgH-0G-xDAv5'})
+
+
+returns:
+
+```
+{
+   "status": "success", 
+   "messages": [
+      {
+         "ts": "2016-07-29T15:41:56.696Z", 
+         "u": {
+            "username": "james", 
+            "_id": "5CudAzNnNYbwAQ99z"
+         }, 
+         "_updatedAt": "2016-07-29T15:41:56.697Z", 
+         "msg": "welcome to this place.", 
+         "rid": "GENERAL", 
+         "_id": "bMGmTkKi4Fa8dB3NX"
+      }, 
+      {
+         "ts": "2016-07-29T15:41:21.334Z", 
+         "u": {
+            "username": "fred", 
+            "_id": "Sw2BTuQ884JeQA62Z"
+         }, 
+         "_updatedAt": "2016-07-29T15:41:21.339Z", 
+         "msg": "hello all ", 
+         "rid": "GENERAL", 
+         "_id": "wYvJcgYatie85Emh5"
+      } 
+      
+   ]
+}
+
+```
+
+
+### <b>send message</b>
+
+to send messages to a room you will need data returned from list public/private room to aquire room _id.
+
+    send = requests.post('http://devbox-jgreen-rlabs:3000/api/rooms/NGhzmWK6sk5CDPpDb(**room _id**)/send', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"msg": "WOW DUDE"}')
+
+
+return: ```{u'status': u'success'}```
+
+
+### <b>create private room</b>
+
+this is a bulk create room method, you can create one or many. 
+
+    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/createPrivateGroups', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'},data='{"rooms": [{"name": "room4", "members": ["ST", "jeff"]}, {"name": "room2", "members": ["ST", "jeff"]}, {"name": "room3", "members": ["ST", "jeff"]}]}')
+
+
+returns:
+```{u'status': u'success', u'ids': [{u'rid': u'8tyamtuaEtDLBeAGj'}, {u'rid': u'KJKBFbGNoCBfjrTFt'}, {u'rid': u'iQqANjZGRcm2HHFrx'}]}```
+
+
+### <b>create public room</b>
+
+this is a bulk create room method, you can create one or many.
+
+    createPublicRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/createRoom', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"rooms": [{"name": "roomp1", "members": ["ST", "no"]}, {"name": "roomp2", "members": ["ST", "jeff"]}, {"name": "roomp3", "members": ["ST", "jeff"]}]}')
+
+
+returns:
+```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
+
+
+### <b>create private message</b>
+
+this will create a private message between two clients.
+
+    privateMessage=requests.post('http://devbox-jgreen-rlabs:3000/api/createDirectMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data= '{"username":"fred"}')
+
+
+returns:
+```{u'status': u'success', u'created': u'fred'}```
+
+
+
+### <b>remove room</b>
+
+remove room takes data name and room _id (data='{"name":"room _id"}')   
+
+    remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
+
+
+```{u'status': u'success', u'ids': [1, 1, 1]}```
+
+
+### <b>add user to room</b>
+
+use list private/public rooms to acquire room id, list users to acquire user name
+
+    adduser1 = requests.post('http://devbox-jgreen-rlabs:3000/api/addUser', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"room":"QJXqxrqazNGYNNwPt","username":"jeff"}')
+
+
+```{u'status': u'success', u'username': u'james', u'rid': u'8tyamtuaEtDLBeAGj'}```
+
+
+### <b>remove outgoing integrations</b>
+
+Method for creating Integrations (webhooks).
+
+Pass it multiple urls to send out to multiple endpoints.
+
+authToken is the user authtoken from login.
+
+
+    webhook = requests.delete('http://devbox-jgreen-rlabs:3000/api/outgoingWebhook', headers=h ,data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox-jgreen-rlabs:8000/send","http://devbox-jgreen-rlabs:8000/send1","http://devbox-jgreen-rlabs:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
+
+
+returns ```{u'status': u'success'}```
+
+
+### <b>create outgoing integrations</b>
+
+
+    removeWebhook = requests.post('http://devbox-jgreen-rlabs:3000/api/removeOutgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"integrationId":["urZGY3fMNM2PdwW3j",”one or more _ids”]}')
+
+
+returns ```{u'status': u'success', u'deleted': [u'rt5YKMND5TTvc3R6J']}```
+
+
+### <b>list all integrations</b>
+
+    id = requests.get('http://devbox-jgreen-rlabs:3000/api/roomIntegrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}
+
+use "print json.dumps(id.json(), indent=4) for a structured print out.
+
+
+```
+{
+    "status": "success", 
+    "Integrations": [
+        {
+            "username": "james", 
+            "_createdBy": {
+                "username": "james", 
+                "_id": "5CudAzNnNYbwAQ99z"
+            }, 
+            "triggerWords": null, 
+            "name": "test", 
+            "script": null, 
+            "_createdAt": "2016-07-28T22:40:46.427Z", 
+            "userid": "5CudAzNnNYbwAQ99z", 
+            "enabled": "True", 
+            "userId": "5CudAzNnNYbwAQ99z", 
+            "auth": "cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", 
+            "_updatedAt": "2016-07-28T22:40:46.430Z", 
+            "alias": null, 
+            "token": null, 
+            "avatar": null, 
+            "urls": [
+                "http://devbox-jgreen-rlabs:8000/send", 
+                "http://devbox-jgreen-rlabs:8000/send1", 
+                "http://devbox-jgreen-rlabs:8000/send2"
+            ], 
+            "scriptEnable": null, 
+            "_id": "Dt9LsysEMENnajRso", 
+            "type": "webhook-outgoing", 
+            "channel": "#room2", 
+            "emoji": null
+        },
+        { ...
+        }
+    ]
+}
+``` 
+
+
+### <b>list integrations for specific room</b>
+
+room name must be uri encoded before being sent in API call.
+
+    id = requests.get('http://devbox-jgreen-rlabs:3000/api/%23bob(**%23bob=uri encoded room name=#bob**)/roomIntgrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+
+
+returns all integration for room id:
+
+```
+{
+   "status": "success", 
+   "Integrations": [
+      {
+         "username": "james", 
+         "_createdBy": {
+            "username": "james", 
+            "_id": "5CudAzNnNYbwAQ99z"
+         }, 
+         "triggerWords": null, 
+         "name": "test", 
+         "script": null, 
+         "_createdAt": "2016-07-28T23:27:20.623Z", 
+         "userid": "5CudAzNnNYbwAQ99z", 
+         "enabled": "True", 
+         "userId": "5CudAzNnNYbwAQ99z", 
+         "auth": "cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", 
+         "_updatedAt": "2016-07-28T23:27:20.625Z", 
+         "alias": null, 
+         "token": null, 
+         "avatar": null, 
+         "urls": [
+            "http://devbox-jgreen-rlabs:8000/send", 
+            "http://devbox-jgreen-rlabs:8000/send1", 
+            "http://devbox-jgreen-rlabs:8000/send2"
+         ], 
+         "scriptEnable": null, 
+         "_id": "eMYmZ3rEWpBuEEE3D", 
+         "type": "webhook-outgoing", 
+         "channel": "#room2", 
+         "emoji": null
+      }
+   ]
+}
+```
+
+
+
+
+
+
+
+
+
