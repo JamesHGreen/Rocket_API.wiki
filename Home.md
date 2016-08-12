@@ -98,8 +98,7 @@ see above for example.
 
 ```v= requests.get('http://devbox-jgreen-rlabs:3000/api/version')```
 
-returns json ```{u'status': u'success', u'versions': {u'rocketchat': u'0.5', u'api': u'0.1'}}
-```
+returns json ```{u'status': u'success', u'versions': {u'rocketchat': u'0.5', u'api': u'0.1'}}```
 
 
 ### <b>list public rooms:</b>
