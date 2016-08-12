@@ -8,6 +8,11 @@ to view a readable print out of a json list use:
 
 ### API calls 
 
+* [login](#log-in)
+* [logout](#log-out)
+
+### restapi.coffee
+
 * [info](#info)
 * [version](#version)
 * [list public rooms](#list-public-rooms)
@@ -20,7 +25,9 @@ to view a readable print out of a json list use:
 * [bulk register](#bulk-register)
 * [create public room] (#create-public-room)
 
+### Rocketchat-api
 
+* [info](#info-v1)
 * [me](#me)
 * [chat message examples](#chat-message-examples)
 * [chat post message](chat-post-message)
@@ -34,8 +41,7 @@ to view a readable print out of a json list use:
 * [users delete](#user-delete)
 * [groups create](#groups-create)
 
-* [login](#log-in)
-* [logout](#log-out)
+
 * [list private rooms](#list-private-rooms)
 
 
@@ -86,6 +92,15 @@ see above for example.
 ```
     {u'status': u'success', u'data': {u'message': u"You've been logged out!"}}
 ```
+
+
+###<b>version</b>
+
+```v= requests.get('http://devbox-jgreen-rlabs:3000/api/version')```
+
+returns json ```{u'status': u'success', u'versions': {u'rocketchat': u'0.5', u'api': u'0.1'}}
+```
+
 
 ### <b>list public rooms:</b>
 
@@ -177,6 +192,14 @@ returns two rooms:
 ```
 
 
+###<b>joinedRooms</b>
+
+```joinedRooms=requests.get('http://devbox-jgreen-rlabs:3000/api/joinedRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
+
+returns json:```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 0, u'ts': u'2016-08-11T23:38:19.108Z', u'_updatedAt': u'2016-08-11T23:38:19.108Z', u'_id': u'5CudAzNnNYbwAQ99zSw2BTuQ884JeQA62Z1470958699108', u't': u'd'}, {u'usernames': [u'ST', u'no', u'james'], u'name': u'roomp11', u'msgs': 0, u'ts': u'2016-08-11T22:33:15.853Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}```
+
+
+
 ### <b>join room</b>
 
 to join a room you will need data returned from list public/private room to aquire room _id.
@@ -190,7 +213,7 @@ returns: ```{u'status': u'success'}```
 
 ### <b>leave room</b>
 
-to leave a room you will need data returned from list public/private room to aquire room _id.
+to leave a room you will need data returned from list public/private room to acquire room _id.
 
     leave = requests.delete ('http://devbox-jgreen-rlabs:3000/api/rooms/fqyYezrWNsMjSY3Gq(**room -_id**)/leave', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
 
@@ -250,6 +273,42 @@ to send messages to a room you will need data returned from list public/private 
 return: ```{u'status': u'success'}```
 
 
+###<b>online room user</b>
+
+list all online room users.
+
+ oru=requests.get('http://devbox-jgreen-rlabs:3000/api/rooms/GENERAL/online',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})```
+
+returns json: ```{u'status': u'success', u'online': [u'fred', u'james', u'jeff', u'ST']}
+```
+
+
+###<b>bulk register</b>
+
+``` br=requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/register',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"users":[{"email":"user1@GU.com","name":"user1","pass":"password1"},{"email":"user2@GU.com","name":"user2","pass":"password2"}]}')```
+
+
+
+### <b>create public room</b>
+
+this is a bulk create room method, you can create one or many.
+
+    createPublicRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/createRoom', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"rooms": [{"name": "roomp1", "members": ["ST", "no"]}, {"name": "roomp2", "members": ["ST", "jeff"]}, {"name": "roomp3", "members": ["ST", "jeff"]}]}')
+
+
+returns:
+```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
+
+
+
+
+
+
+
+
+
+
+
 ### <b>groups create</b>
 
 this is a bulk create room method, you can create one or many. 
@@ -272,7 +331,7 @@ returns:
 ```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
 
 
-### <b>create private message</b>
+###<b>rooms ### <b>create private message</b>
 
 this will create a private message between two clients.
 
