@@ -44,22 +44,16 @@ these request are api/v1/Route
 * [user get presence](#user-get-presence)
 * [users delete](#user-delete)
 * [groups create](#groups-create)
-
-
-* [list private rooms](#list-private-rooms)
-
-
-
-
-* [create private room](#create-private-room)
-
-* [create private message] (#create-private-message)
-* [remove a room](#remove-room)
+* [list all groups](#list-all-groups)
 * [add user to room] (#add-user-to-room)
+* [remove a room](#remove-room)
+* [list integrations for specific room] (#list-integrations-for-specific-room)
+* [list all integrations] (#list-all-integrations)
 * [create outgoing integrations] (#create-outgoing-integrations)
 * [remove outgoing integrations] (#remove-outgoing-integrations)
-* [list all integrations] (#list-all-integrations)
-* [list integrations for specific room] (#list-integrations-for-specific-room)
+* [direct message list](direct-message-list)
+
+
 
 ### <b>example API calls</b>
 
@@ -425,28 +419,6 @@ this is a bulk create room method, you can create one or many.
 
 returns:
 ```{u'group': {u'usernames': [u'ST', u'jeff', u'james'], u'name': u'room4', u'msgs': 0, u'ts': u'2016-08-12T23:04:09.986Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'p', u'_id': u'FStTijSRDNFXP42jz', u'_updatedAt': u'2016-08-12T23:04:09.991Z'}, u'success': True}```
-
-
-### <b>create public room</b>
-
-this is a bulk create room method, you can create one or many.
-
-    createPublicRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/createRoom', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"rooms": [{"name": "roomp1", "members": ["ST", "no"]}, {"name": "roomp2", "members": ["ST", "jeff"]}, {"name": "roomp3", "members": ["ST", "jeff"]}]}')
-
-
-returns:
-```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
-
-
-###<b>rooms ### <b>create private message</b>
-
-this will create a private message between two clients.
-
-    privateMessage=requests.post('http://devbox-jgreen-rlabs:3000/api/createDirectMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data= '{"username":"fred"}')
-
-
-returns:
-```{u'status': u'success', u'created': u'fred'}```
 
 
 
