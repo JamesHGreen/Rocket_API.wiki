@@ -8,16 +8,41 @@ to view a readable print out of a json list use:
 
 ### API calls 
 
-* [login](#log-in)
-* [logout](#log-out)
+* [info](#info)
+* [version](#version)
 * [list public rooms](#list-public-rooms)
-* [list private rooms](#list-private-rooms)
+* [joinedRooms](#joinedRooms)
 * [join room](#join-room) 
 * [leave room](#leave-room)
 * [retrieve messages](#retrieve-messages)
 * [send messages](#send-message)
-* [create private room](#create-private-room)
+* [online room users](#online-room-users)
+* [bulk register](#bulk-register)
 * [create public room] (#create-public-room)
+
+
+* [me](#me)
+* [chat message examples](#chat-message-examples)
+* [chat post message](chat-post-message)
+* [channels set topic ](#channels-set-topic)
+* [channels create](#channels-create)
+* [group list](#group list)
+* [channel add all](#channel-add-all)
+* [user list](#user list)
+* [user info](#user-info)
+* [user get presence](#user-get-presence)
+* [users delete](#user-delete)
+* [groups create](#groups-create)
+
+* [login](#log-in)
+* [logout](#log-out)
+* [list private rooms](#list-private-rooms)
+
+
+
+
+* [create private room](#create-private-room)
+
 * [create private message] (#create-private-message)
 * [remove a room](#remove-room)
 * [add user to room] (#add-user-to-room)
@@ -225,7 +250,7 @@ to send messages to a room you will need data returned from list public/private 
 return: ```{u'status': u'success'}```
 
 
-### <b>create private room</b>
+### <b>groups create</b>
 
 this is a bulk create room method, you can create one or many. 
 
@@ -397,7 +422,15 @@ returns all integration for room id:
 ```
 
 
+### <b>me</b>
 
+```
+me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+
+```
+returns json structure:  ```{u'status': u'away', u'username': u'james', u'name': u'james', u'utcOffset': -6, u'statusConnection': u'away', u'active': True, u'_id': u'5CudAzNnNYbwAQ99z', u'emails': [{u'verified': True, u'address': u'jgreen@XXXXXXXXX'}]}```
+
+###
 
 
 
