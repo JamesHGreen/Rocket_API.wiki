@@ -13,6 +13,8 @@ to view a readable print out of a json list use:
 
 ### restapi.coffee
 
+these request are api/Route
+
 * [info](#info)
 * [version](#version)
 * [list public rooms](#list-public-rooms)
@@ -25,7 +27,9 @@ to view a readable print out of a json list use:
 * [bulk register](#bulk-register)
 * [create public room] (#create-public-room)
 
-### Rocketchat-api
+### [Rocketchat-api](#Rocketchat-api)
+
+these request are api/v1/Route
 
 * [info](#info-v1)
 * [me](#me)
@@ -98,7 +102,7 @@ see above for example.
 
 ```v= requests.get('http://devbox-jgreen-rlabs:3000/api/version')```
 
-returns json ```{u'status': u'success', u'versions': {u'rocketchat': u'0.5', u'api': u'0.1'}}```
+returns json: ```{u'status': u'success', u'versions': {u'rocketchat': u'0.5', u'api': u'0.1'}}```
 
 
 ### <b>list public rooms:</b>
@@ -135,57 +139,6 @@ returns a dict structure. (2 rooms returned):
             "_updatedAt": "2016-07-27T23:32:18.863Z"
         }, 
         
-    ]
-}
-```
-
-
-### <b>list private rooms</b>
-
-    list_public = requests.get('http://devbox-jgreen-rlabs:3000/api/privateRooms', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
-
-returns two rooms:
-
-
-```
-{
-    "status": "success", 
-    "rooms": [
-        {
-            "usernames": [
-                "ST", 
-                "jeff", 
-                "james"
-            ], 
-            "name": "room3", 
-            "msgs": 20, 
-            "lm": "2016-07-28T21:42:35.982Z", 
-            "ts": "2016-05-20T23:33:50.558Z", 
-            "u": {
-                "username": "james", 
-                "_id": "5CudAzNnNYbwAQ99z"
-            }, 
-            "t": "p", 
-            "_id": "DSJLWefvcqtXtoPaf", 
-            "_updatedAt": "2016-07-28T21:42:36.009Z"
-        }, 
-        {
-            "usernames": [
-                "jeff", 
-                "james", 
-                "ST"
-            ], 
-            "name": "room12", 
-            "msgs": 8, 
-            "lm": "2016-06-20T20:54:17.599Z", 
-            "ts": "2016-06-16T16:53:47.200Z", 
-            "u": {
-                "username": "james", 
-                "_id": "5CudAzNnNYbwAQ99z"
-            }, 
-            "t": "p", 
-            "_id": "6RzYpEMeirdu8jB6x"
-        } 
     ]
 }
 ```
@@ -299,24 +252,179 @@ returns:
 ```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
 
 
+###<b>Rocketchat-api</b>
+
+###<b>info-v1</b>
+
+```info=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/info')```
+
+returns Rocketchat version info in json.
+
+
+me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+
+```
+returns json structure:  ```{u'status': u'away', u'username': u'james', u'name': u'james', u'utcOffset': -6, u'statusConnection': u'away', u'active': True, u'_id': u'5CudAzNnNYbwAQ99z', u'emails': [{u'verified': True, u'address': u'jgreen@XXXXXXXXX'}]}```
+
+
+###<b>chat message examples</b>
+
+```example=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/chat.messageExamples',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
+
+returns json:
+
+```{
+   "body": [
+      {
+         "user_id": "peowQhLWyqKku9n2v", 
+         "channel_name": "general", 
+         "timestamp": "2016-08-12T20:18:11.932Z", 
+         "trigger_word": "Sample", 
+         "channel_id": "Pcjsqqsr755WP5Jwv", 
+         "token": "gizt4sopv59cLxQWFX5AEiYW", 
+         "text": "Sample text 1", 
+         "user_name": "rocket.cat"
+      }, 
+      {
+         "user_id": "kzzdvhFsn2ceisDug", 
+         "channel_name": "general", 
+         "timestamp": "2016-08-12T20:18:11.934Z", 
+         "trigger_word": "Sample", 
+         "channel_id": "C2E39BGYNdHKvNvZv", 
+         "token": "5qZ7hX9ARKbueYXaphviDenz", 
+         "text": "Sample text 2", 
+         "user_name": "rocket.cat"
+      }, 
+      {
+         "user_id": "TZXudFJL4rJhN79wd", 
+         "channel_name": "general", 
+         "timestamp": "2016-08-12T20:18:11.935Z", 
+         "trigger_word": "Sample", 
+         "channel_id": "dqdARuijtF6R3eR6K", 
+         "token": "BgqEb9qRN78dJCrcqScGvAau", 
+         "text": "Sample text 3", 
+         "user_name": "rocket.cat"
+      }
+   ], 
+   "success": true
+}
+```
+
+
+###<b>channel post message</b>
+
+``` messageSend = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/chat.postMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"username":"fred", "msg": "WOW DUDE","channel":"@fred"}')```
+
+returns json: ```{u'ts': 1471037222903, u'success': True}```
+
+
+###<b>channels topic set</b>
+
+TODO:
+
+
+###<b>channels create</b>
+
+creates one room only:
+
+```createPublicRoom=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channels.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "roomp1", "members": ["ST", "no"]}')```
+
+returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'name': u'roomp1', u'msgs': 0, u'ts': u'2016-08-12T21:41:36.501Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'c', u'_id': u'DNQMpBwBDqtH3r4MG', u'_updatedAt': u'2016-08-12T21:41:36.505Z'}}```
 
 
 
+###<b>groups list</b>
+
+```grouplist=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
+
+returns json: ```{u'groups': [{u'usernames': [u'ST', u'jeff', u'james', u'james'], u'name': u'room5', u'msgs': 12, u'lm': u'2016-08-11T23:18:27.740Z', u'ts': u'2016-08-08T21:08:10.610Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'p', u'_id': u'9TQ7ZAA8t4Dj54gNE', u'_updatedAt': u'2016-08-11T23:18:27.762Z'}]}```
 
 
 
+###<b>channel.addall</b>
 
+```requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channel.addall', headers=hj, data ='{"roomId":"DNQMpBwBDqtH3r4MG"}')```
+
+returns json: ```{u'success': True, u'channel': {u'usernames': [u'james', u'no', u'jeffers', u'rocket.cat', u'jeff', u'fred', u'Dicky', u'booobb', u'ST', u'Joe', u'Dicky1', u'booobb1'], u'name': u'roomp1', u'msgs': 0, u'ts': u'2016-08-12T21:41:36.501Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'c', u'_id': u'DNQMpBwBDqtH3r4MG', u'_updatedAt': u'2016-08-12T22:10:03.087Z'}}```
+
+
+###<b>user list</b>
+
+```list=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/users.list',headers=hj)```
+
+returns json: ```{
+   "users": [
+      {
+         "username": "no", 
+         "status": "offline", 
+         "name": "Nobody", 
+         "roles": [
+            "user"
+         ], 
+         "settings": {
+            "preferences": {
+               "viewMode": 0
+            }
+         }, 
+         "utcOffset": -6, 
+         "active": true, 
+         "statusConnection": "offline", 
+         "lastLogin": "2016-05-18T22:48:07.656Z", 
+         "services": {
+            "password": {
+               "bcrypt": "$2a$10$6AmEJcf4MScdeegTTBb.RITddNrXND5qJb/rD6KXpUIXFtXgOJC"
+            }, 
+            "resume": {
+               "loginTokens": [
+                  {
+                     "hashedToken": "kZuBWnkSefundsfwfb2EBrxjpUCZNyoG67MADT2wk=", 
+                     "when": "2016-05-18T21:13:02.420Z"
+                  }
+               ]
+            }
+         }, 
+         "_id": "txS97Kre5fx48isP3", 
+         "type": "user", 
+         "emails": [
+            {
+               "verified": false, 
+               "address": "nobody@XXX"
+            }
+         ], 
+         "createdAt": "2016-05-18T21:10:47.607Z"
+      },  .... ```
+
+
+###<b>user info</b>
+
+```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.info',headers=hj,data='{"name":"james"}')```
+
+returns json:
+
+
+###<b>user get presence</b>
+
+```presence=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.getpresence',headers=hj,data='{"name":"james"}')```
+
+returns json: ```{u'user': {u'status': u'away', u'_id': u'5CudAzNnNYbwAQ99z'}}```
+
+
+###<b>users delete</b>
+
+```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete',headers=hj,data='{"userId":"f4XJwqDvLjyWKFHua"}')```
+
+returns error on server TODO fix**
 
 
 ### <b>groups create</b>
 
 this is a bulk create room method, you can create one or many. 
 
-    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/createPrivateGroups', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'},data='{"rooms": [{"name": "room4", "members": ["ST", "jeff"]}, {"name": "room2", "members": ["ST", "jeff"]}, {"name": "room3", "members": ["ST", "jeff"]}]}')
+    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/groups.create', headers=hj, data='{"name": "room4", "members": ["ST", "jeff"]}')
 
 
 returns:
-```{u'status': u'success', u'ids': [{u'rid': u'8tyamtuaEtDLBeAGj'}, {u'rid': u'KJKBFbGNoCBfjrTFt'}, {u'rid': u'iQqANjZGRcm2HHFrx'}]}```
+```{u'group': {u'usernames': [u'ST', u'jeff', u'james'], u'name': u'room4', u'msgs': 0, u'ts': u'2016-08-12T23:04:09.986Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'p', u'_id': u'FStTijSRDNFXP42jz', u'_updatedAt': u'2016-08-12T23:04:09.991Z'}, u'success': True}```
 
 
 ### <b>create public room</b>
@@ -483,10 +591,6 @@ returns all integration for room id:
 ### <b>me</b>
 
 ```
-me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
-
-```
-returns json structure:  ```{u'status': u'away', u'username': u'james', u'name': u'james', u'utcOffset': -6, u'statusConnection': u'away', u'active': True, u'_id': u'5CudAzNnNYbwAQ99z', u'emails': [{u'verified': True, u'address': u'jgreen@XXXXXXXXX'}]}```
 
 ###
 
@@ -494,4 +598,53 @@ returns json structure:  ```{u'status': u'away', u'username': u'james', u'name':
 
 
 
+### <b>list private rooms</b>
+
+    list_public = requests.get('http://devbox-jgreen-rlabs:3000/api/privateRooms', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+
+returns two rooms:
+
+
+```
+{
+    "status": "success", 
+    "rooms": [
+        {
+            "usernames": [
+                "ST", 
+                "jeff", 
+                "james"
+            ], 
+            "name": "room3", 
+            "msgs": 20, 
+            "lm": "2016-07-28T21:42:35.982Z", 
+            "ts": "2016-05-20T23:33:50.558Z", 
+            "u": {
+                "username": "james", 
+                "_id": "5CudAzNnNYbwAQ99z"
+            }, 
+            "t": "p", 
+            "_id": "DSJLWefvcqtXtoPaf", 
+            "_updatedAt": "2016-07-28T21:42:36.009Z"
+        }, 
+        {
+            "usernames": [
+                "jeff", 
+                "james", 
+                "ST"
+            ], 
+            "name": "room12", 
+            "msgs": 8, 
+            "lm": "2016-06-20T20:54:17.599Z", 
+            "ts": "2016-06-16T16:53:47.200Z", 
+            "u": {
+                "username": "james", 
+                "_id": "5CudAzNnNYbwAQ99z"
+            }, 
+            "t": "p", 
+            "_id": "6RzYpEMeirdu8jB6x"
+        } 
+    ]
+}
+```
 
