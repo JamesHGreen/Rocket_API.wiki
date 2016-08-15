@@ -222,7 +222,7 @@ to send messages to a room you will need data returned from list public/private 
 return: ```{u'status': u'success'}```
 
 
-### <b>online room user</b>
+### <b>online room users</b>
 
 list all online room users.
 
