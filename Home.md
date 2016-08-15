@@ -259,7 +259,9 @@ returns:
 
 ### <b>info-v1</b>
 
-```info=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/info')```
+```
+info=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/info') 
+```
 
 returns Rocketchat version info in json.
 
