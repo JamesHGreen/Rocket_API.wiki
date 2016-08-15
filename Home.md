@@ -17,7 +17,7 @@ these request are api/Route
 
 * [version](#version)
 * [list public rooms](#list-public-rooms)
-* [joined Rooms](#joined-Rooms)
+* [joined rooms](#joined-rooms)
 * [join room](#join-room) 
 * [leave room](#leave-room)
 * [retrieve messages](#retrieve-messages)
@@ -137,7 +137,7 @@ returns a dict structure. (2 rooms returned):
 ```
 
 
-### <b>joined Rooms</b>
+### <b>joined rooms</b>
 
 returns json dict:
 
