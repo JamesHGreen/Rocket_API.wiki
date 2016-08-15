@@ -457,7 +457,56 @@ returns:
 
 ### <b>list all groups</b>
 
-TODO
+```
+prlist = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/privateRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+```
+
+returns json: 
+
+```
+{
+   "list": [
+      {
+         "usernames": [
+            "ST", 
+            "jeff", 
+            "james", 
+            "james"
+         ], 
+         "name": "room5", 
+         "msgs": 12, 
+         "lm": "2016-08-11T23:18:27.740Z", 
+         "ts": "2016-08-08T21:08:10.610Z", 
+         "u": {
+            "username": "james", 
+            "_id": "5CudAzNnNYbwAQ99z"
+         }, 
+         "t": "p", 
+         "_id": "9TQ7ZAA8t4Dj54gNE", 
+         "_updatedAt": "2016-08-12T22:52:23.068Z"
+      }, 
+      {
+         "usernames": [
+            "ST", 
+            "jeff", 
+            "james"
+         ], 
+         "name": "room4", 
+         "msgs": 0, 
+         "ts": "2016-08-12T23:04:09.986Z", 
+         "u": {
+            "username": "james", 
+            "_id": "5CudAzNnNYbwAQ99z"
+         }, 
+         "t": "p", 
+         "_id": "FStTijSRDNFXP42jz", 
+         "_updatedAt": "2016-08-12T23:04:09.991Z"
+      }
+   ], 
+   "success": true
+}
+```
+
 
 
 ### <b>add user to room</b>
