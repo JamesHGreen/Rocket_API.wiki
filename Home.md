@@ -139,7 +139,11 @@ returns a dict structure. (2 rooms returned):
 
 ### <b>joined Rooms</b>
 
-```joinedRooms=requests.get('http://devbox-jgreen-rlabs:3000/api/joinedRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
+returns json dict:
+
+```
+joinedRooms=requests.get('http://devbox-jgreen-rlabs:3000/api/joinedRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+```
 
 returns json:```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 0, u'ts': u'2016-08-11T23:38:19.108Z', u'_updatedAt': u'2016-08-11T23:38:19.108Z', u'_id': u'5CudAzNnNYbwAQ99zSw2BTuQ884JeQA62Z1470958699108', u't': u'd'}, {u'usernames': [u'ST', u'no', u'james'], u'name': u'roomp11', u'msgs': 0, u'ts': u'2016-08-11T22:33:15.853Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}```
 
