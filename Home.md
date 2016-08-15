@@ -15,7 +15,7 @@ to view a readable print out of a json list use:
 
 these request are api/Route
 
-* [info](#info)
+* [version](#version)
 * [version](#version)
 * [list public rooms](#list-public-rooms)
 * [joinedRooms](#joinedRooms)
