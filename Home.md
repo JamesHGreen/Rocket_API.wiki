@@ -424,14 +424,18 @@ returns json:
 
 ###<b>user get presence</b>
 
-```presence=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.getpresence', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name":"james"}')```
+```
+presence=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.getpresence', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name":"james"}')
+```
 
 returns json: ```{u'user': {u'status': u'away', u'_id': u'5CudAzNnNYbwAQ99z'}}```
 
 
 ### <b>users delete</b>
 
-```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"userId":"f4XJwqDvLjyWKFHua"}')```
+```
+list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"userId":"f4XJwqDvLjyWKFHua"}')
+```
 
 returns error on server TODO fix**
 
@@ -440,7 +444,9 @@ returns error on server TODO fix**
 
 this is a bulk create room method, you can create one or many. 
 
-    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/groups.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "room4", "members": ["ST", "jeff"]}')
+```
+createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/groups.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "room4", "members": ["ST", "jeff"]}')
+```
 
 
 returns:
@@ -457,27 +463,32 @@ TODO
 
 use list private/public rooms to acquire room id, list users to acquire user name
 
-    adduser1 = requests.post('http://devbox-jgreen-rlabs:3000/api/addUser', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"room":"QJXqxrqazNGYNNwPt","username":"jeff"}')
+```
+adduser1 = requests.post('http://devbox-jgreen-rlabs:3000/api/addUser', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"room":"QJXqxrqazNGYNNwPt","username":"jeff"}')
+```
 
-
-```{u'status': u'success', u'username': u'james', u'rid': u'8tyamtuaEtDLBeAGj'}```
+Returns json: ```{u'status': u'success', u'username': u'james', u'rid': u'8tyamtuaEtDLBeAGj'}```
 
 
 ### <b>remove room</b>
 
 remove room takes data name and room _id (data='{"name":"room _id"}')   
 
-    remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
+```
+remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
+```
 
 
-```{u'status': u'success', u'ids': [1, 1, 1]}```
+returns json: ```{u'status': u'success', u'ids': [1, 1, 1]}```
 
 
 ### <b>list integrations for specific room</b>
 
 room name must be uri encoded before being sent in API call.
 
+```
     id = requests.get('http://devbox-jgreen-rlabs:3000/api/%23bob(**%23bob=uri encoded room name=#bob**)/roomIntgrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+```
 
 
 returns all integration for room id:
