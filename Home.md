@@ -332,14 +332,16 @@ returns json: ```{u'ts': 1471037222903, u'success': True}```
 
 ### <b>channels topic set</b>
 
-TODO:
+```TODO:```
 
 
-###<b>channels create</b>
+### <b>channels create</b>
 
 creates one room only:
 
-```createPublicRoom=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channels.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "roomp1", "members": ["ST", "no"]}')```
+```
+createPublicRoom=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channels.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "roomp1", "members": ["ST", "no"]}')
+```
 
 returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'name': u'roomp1', u'msgs': 0, u'ts': u'2016-08-12T21:41:36.501Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'c', u'_id': u'DNQMpBwBDqtH3r4MG', u'_updatedAt': u'2016-08-12T21:41:36.505Z'}}```
 
@@ -347,13 +349,15 @@ returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'nam
 
 ### <b>groups list</b>
 
-```grouplist=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
+```
+grouplist=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+```
 
 returns json: ```{u'groups': [{u'usernames': [u'ST', u'jeff', u'james', u'james'], u'name': u'room5', u'msgs': 12, u'lm': u'2016-08-11T23:18:27.740Z', u'ts': u'2016-08-08T21:08:10.610Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'p', u'_id': u'9TQ7ZAA8t4Dj54gNE', u'_updatedAt': u'2016-08-11T23:18:27.762Z'}]}```
 
 
 
-### <b>channel.addall</b>
+### <b>channel add all</b>
 
 ```requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channel.addall', headers=hj, data ='{"roomId":"DNQMpBwBDqtH3r4MG"}')```
 
