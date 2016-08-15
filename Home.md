@@ -332,7 +332,7 @@ returns json: ```{u'ts': 1471037222903, u'success': True}```
 
 ### <b>channels topic set</b>
 
-```TODO:```
+TODO:
 
 
 ### <b>channels create</b>
