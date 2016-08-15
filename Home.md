@@ -41,7 +41,7 @@ these request are api/v1/Route
 * [user list](#user-list)
 * [user info](#user-info)
 * [user get presence](#user-get-presence)
-* [users delete](#user-delete)
+* [users delete](#users-delete)
 * [groups create](#groups-create)
 * [list all groups](#list-all-groups)
 * [add user to room](#add-user-to-room)
