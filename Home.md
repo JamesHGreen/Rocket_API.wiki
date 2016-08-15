@@ -33,7 +33,7 @@ these request are api/v1/Route
 * [info](#info-v1)
 * [me](#me)
 * [chat message examples](#chat-message-examples)
-* [chat post message](chat-post-message)
+* [channel post message](chat-post-message)
 * [channels set topic ](#channels-set-topic)
 * [channels create](#channels-create)
 * [group list](#group list)
