@@ -347,7 +347,7 @@ returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'nam
 
 
 
-### <b>groups list</b>
+### <b>group list</b>
 
 ```
 grouplist=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
