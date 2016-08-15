@@ -16,9 +16,8 @@ to view a readable print out of a json list use:
 these request are api/Route
 
 * [version](#version)
-* [version](#version)
 * [list public rooms](#list-public-rooms)
-* [joinedRooms](#joinedRooms)
+* [joined Rooms](#joined-Rooms)
 * [join room](#join-room) 
 * [leave room](#leave-room)
 * [retrieve messages](#retrieve-messages)
@@ -138,7 +137,7 @@ returns a dict structure. (2 rooms returned):
 ```
 
 
-###<b>joinedRooms</b>
+### <b>joined-Rooms</b>
 
 ```joinedRooms=requests.get('http://devbox-jgreen-rlabs:3000/api/joinedRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
 
@@ -219,7 +218,7 @@ to send messages to a room you will need data returned from list public/private 
 return: ```{u'status': u'success'}```
 
 
-###<b>online room user</b>
+### <b>online room user</b>
 
 list all online room users.
 
@@ -229,7 +228,7 @@ returns json: ```{u'status': u'success', u'online': [u'fred', u'james', u'jeff',
 ```
 
 
-###<b>bulk register</b>
+### <b>bulk register</b>
 
 ``` br=requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/register',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"users":[{"email":"user1@GU.com","name":"user1","pass":"password1"},{"email":"user2@GU.com","name":"user2","pass":"password2"}]}')```
 
@@ -246,9 +245,9 @@ returns:
 ```{u'status': u'success', u'ids': [{u'rid': u'S5MXEkemKuhj4s9n5'}, {u'rid': u'hKDtoQNDPQ6sxanH7'}, {u'rid': u'gwBuhfvz66fbagRC5'}]}```
 
 
-###<b>Rocketchat-api</b>
+### <b>Rocketchat-api</b>
 
-###<b>info-v1</b>
+### <b>info-v1</b>
 
 ```info=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/info')```
 
@@ -261,7 +260,7 @@ me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id
 returns json structure:  ```{u'status': u'away', u'username': u'james', u'name': u'james', u'utcOffset': -6, u'statusConnection': u'away', u'active': True, u'_id': u'5CudAzNnNYbwAQ99z', u'emails': [{u'verified': True, u'address': u'jgreen@XXXXXXXXX'}]}```
 
 
-###<b>chat message examples</b>
+### <b>chat message examples</b>
 
 ```example=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/chat.messageExamples',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
 
@@ -305,14 +304,14 @@ returns json:
 ```
 
 
-###<b>channel post message</b>
+### <b>channel post message</b>
 
 ``` messageSend = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/chat.postMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"username":"fred", "msg": "WOW DUDE","channel":"@fred"}')```
 
 returns json: ```{u'ts': 1471037222903, u'success': True}```
 
 
-###<b>channels topic set</b>
+### <b>channels topic set</b>
 
 TODO:
 
@@ -327,7 +326,7 @@ returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'nam
 
 
 
-###<b>groups list</b>
+### <b>groups list</b>
 
 ```grouplist=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
 
@@ -335,14 +334,14 @@ returns json: ```{u'groups': [{u'usernames': [u'ST', u'jeff', u'james', u'james'
 
 
 
-###<b>channel.addall</b>
+### <b>channel.addall</b>
 
 ```requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channel.addall', headers=hj, data ='{"roomId":"DNQMpBwBDqtH3r4MG"}')```
 
 returns json: ```{u'success': True, u'channel': {u'usernames': [u'james', u'no', u'jeffers', u'rocket.cat', u'jeff', u'fred', u'Dicky', u'booobb', u'ST', u'Joe', u'Dicky1', u'booobb1'], u'name': u'roomp1', u'msgs': 0, u'ts': u'2016-08-12T21:41:36.501Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'c', u'_id': u'DNQMpBwBDqtH3r4MG', u'_updatedAt': u'2016-08-12T22:10:03.087Z'}}```
 
 
-###<b>user list</b>
+### <b>user list</b>
 
 ```list=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/users.list',headers=hj)```
 
@@ -389,7 +388,7 @@ returns json: ```{
       },  .... ```
 
 
-###<b>user info</b>
+### <b>user info</b>
 
 ```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.info',headers=hj,data='{"name":"james"}')```
 
@@ -403,7 +402,7 @@ returns json:
 returns json: ```{u'user': {u'status': u'away', u'_id': u'5CudAzNnNYbwAQ99z'}}```
 
 
-###<b>users delete</b>
+### <b>users delete</b>
 
 ```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete',headers=hj,data='{"userId":"f4XJwqDvLjyWKFHua"}')```
 
@@ -422,7 +421,7 @@ returns:
 
 
 
-####<b>list all groups</b>
+### <b>list all groups</b>
 
 TODO
 
@@ -560,15 +559,24 @@ Pass it multiple urls to send out to multiple endpoints.
 authToken is the user authtoken from login.
 
 
-    webhook = requests.delete('http://devbox-jgreen-rlabs:3000/api/outgoingWebhook', headers=h ,data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox-jgreen-rlabs:8000/send","http://devbox-jgreen-rlabs:8000/send1","http://devbox-jgreen-rlabs:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
+    webhook = requests.delete('http://devbox-jgreen-rlabs:3000/api/outgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox-jgreen-rlabs:8000/send","http://devbox-jgreen-rlabs:8000/send1","http://devbox-jgreen-rlabs:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
 
 
 returns ```{u'status': u'success'}```
 
 
-<b>direct message list</b>
+### <b>direct message room list</b>
 
-TODO
+directMessageRoomList = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/directMessageRooms.list/5CudAzNnNYbwAQ99zSw2BTuQ884JeQA62Z ', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+
+return json: ```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 3, u'lm': u'2016-08-12T23:24:19.463Z', u'ts': u'2016-08-12T21:25:10.032Z', u'_updatedAt': u'2016-08-12T23:24:19.500Z', u'_id': u'5CudAzNnNYbwAQKHhI77Q884JeQA62Z', u't': u'd'},.....]}
+
+
+### <b>direct message list all</b>
+
+directMessageRoomList = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/directMessage.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+
+return json: ```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 3, u'lm': u'2016-08-12T23:24:19.463Z', u'ts': u'2016-08-12T21:25:10.032Z', u'_updatedAt': u'2016-08-12T23:24:19.500Z', u'_id': u'5CudAzNnNYbwAQKHhI77Q884JeQA62Z', u't': u'd'},.....]}
 
 
 
