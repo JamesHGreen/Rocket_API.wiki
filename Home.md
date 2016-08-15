@@ -323,7 +323,9 @@ returns json:
 
 ### <b>channel post message</b>
 
-``` messageSend = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/chat.postMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"username":"fred", "msg": "WOW DUDE","channel":"@fred"}')```
+```
+ messageSend = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/chat.postMessage', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"username":"fred", "msg": "WOW DUDE","channel":"@fred"}')
+```
 
 returns json: ```{u'ts': 1471037222903, u'success': True}```
 
