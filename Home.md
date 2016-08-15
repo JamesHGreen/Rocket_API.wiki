@@ -137,7 +137,7 @@ returns a dict structure. (2 rooms returned):
 ```
 
 
-### <b>joined-Rooms</b>
+### <b>joined Rooms</b>
 
 ```joinedRooms=requests.get('http://devbox-jgreen-rlabs:3000/api/joinedRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})```
 
