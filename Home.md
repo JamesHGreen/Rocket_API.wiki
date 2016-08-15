@@ -228,8 +228,7 @@ return: ```{u'status': u'success'}```
 list all online room users.
 
 ```
-oru=requests.get('http://devbox-jgreen-rlabs:3000/api/rooms/GENERAL/online',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
-```
+oru=requests.get('http://devbox-jgreen-rlabs:3000/api/rooms/GENERAL/online',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})```
 
 returns json: ```{u'status': u'success', u'online': [u'fred', u'james', u'jeff', u'ST']}```
 
