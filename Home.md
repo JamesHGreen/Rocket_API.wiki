@@ -264,9 +264,14 @@ returns:
 returns Rocketchat version info in json.
 
 
-me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+### <b>me</b>
+
+displays information about self:
 
 ```
+me = request.get('http://devbox-jgreen-rlabs:3000/api/v1/me',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+```
+
 returns json structure:  ```{u'status': u'away', u'username': u'james', u'name': u'james', u'utcOffset': -6, u'statusConnection': u'away', u'active': True, u'_id': u'5CudAzNnNYbwAQ99z', u'emails': [{u'verified': True, u'address': u'jgreen@XXXXXXXXX'}]}```
 
 
