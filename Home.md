@@ -606,17 +606,25 @@ returns ```{u'status': u'success'}```
 
 ### <b>direct message room list</b>
 
-directMessageRoomList = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/directMessageRooms.list/5CudAzNnNYbwAQ99zSw2BTuQ884JeQA62Z ', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+this take a urlParam at the end of url (room _id ):
 
-return json: ```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 3, u'lm': u'2016-08-12T23:24:19.463Z', u'ts': u'2016-08-12T21:25:10.032Z', u'_updatedAt': u'2016-08-12T23:24:19.500Z', u'_id': u'5CudAzNnNYbwAQKHhI77Q884JeQA62Z', u't': u'd'},.....]}
+```
+directMessageRoomList = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/directMessageRooms.list/5CudAzNnNYbwAQ99zSw2BTuQ884JeQA62Z ', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+```
+
+return json: ```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 3, u'lm': u'2016-08-12T23:24:19.463Z', u'ts': u'2016-08-12T21:25:10.032Z', u'_updatedAt': u'2016-08-12T23:24:19.500Z', u'_id': u'5CudAzNnNYbwAQKHhI77Q884JeQA62Z', u't': u'd'},.....]}```
 
 
 ### <b>direct message list all</b>
 
+this will list all direct messages tagged as "d"
+
+```
 directMessageRoomList = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/directMessage.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+```
 
 return json: ```{u'status': u'success', u'rooms': [{u'usernames': [u'james', u'fred'], u'msgs': 3, u'lm': u'2016-08-12T23:24:19.463Z', u'ts': u'2016-08-12T21:25:10.032Z', u'_updatedAt': u'2016-08-12T23:24:19.500Z', u'_id': u'5CudAzNnNYbwAQKHhI77Q884JeQA62Z', u't': u'd'},.....]}
-
+```
 
 
 
