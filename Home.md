@@ -359,14 +359,18 @@ returns json: ```{u'groups': [{u'usernames': [u'ST', u'jeff', u'james', u'james'
 
 ### <b>channel add all</b>
 
-```requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channel.addall', headers=hj, data ='{"roomId":"DNQMpBwBDqtH3r4MG"}')```
+```
+requests.post('http://devbox-jgreen-rlabs:3000/api/v1/channel.addall', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data ='{"roomId":"DNQMpBwBDqtH3r4MG"}')
+```
 
 returns json: ```{u'success': True, u'channel': {u'usernames': [u'james', u'no', u'jeffers', u'rocket.cat', u'jeff', u'fred', u'Dicky', u'booobb', u'ST', u'Joe', u'Dicky1', u'booobb1'], u'name': u'roomp1', u'msgs': 0, u'ts': u'2016-08-12T21:41:36.501Z', u'u': {u'username': u'james', u'_id': u'5CudAzNnNYbwAQ99z'}, u't': u'c', u'_id': u'DNQMpBwBDqtH3r4MG', u'_updatedAt': u'2016-08-12T22:10:03.087Z'}}```
 
 
 ### <b>user list</b>
 
-```list=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/users.list',headers=hj)```
+```
+list=requests.get('http://devbox-jgreen-rlabs:3000/api/v1/users.list',headers=headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+```
 
 returns json: ```{
    "users": [
@@ -413,21 +417,21 @@ returns json: ```{
 
 ### <b>user info</b>
 
-```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.info',headers=hj,data='{"name":"james"}')```
+```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.info',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name":"james"}')```
 
 returns json:
 
 
 ###<b>user get presence</b>
 
-```presence=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.getpresence',headers=hj,data='{"name":"james"}')```
+```presence=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/user.getpresence', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name":"james"}')```
 
 returns json: ```{u'user': {u'status': u'away', u'_id': u'5CudAzNnNYbwAQ99z'}}```
 
 
 ### <b>users delete</b>
 
-```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete',headers=hj,data='{"userId":"f4XJwqDvLjyWKFHua"}')```
+```list=requests.post('http://devbox-jgreen-rlabs:3000/api/v1/users.delete', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"userId":"f4XJwqDvLjyWKFHua"}')```
 
 returns error on server TODO fix**
 
@@ -436,7 +440,7 @@ returns error on server TODO fix**
 
 this is a bulk create room method, you can create one or many. 
 
-    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/groups.create', headers=hj, data='{"name": "room4", "members": ["ST", "jeff"]}')
+    createPrivateRoom = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/groups.create', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"name": "room4", "members": ["ST", "jeff"]}')
 
 
 returns:
