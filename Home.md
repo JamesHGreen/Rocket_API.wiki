@@ -236,7 +236,10 @@ returns json: ```{u'status': u'success', u'online': [u'fred', u'james', u'jeff',
 
 ### <b>bulk register</b>
 
-``` br=requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/register',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"users":[{"email":"user1@GU.com","name":"user1","pass":"password1"},{"email":"user2@GU.com","name":"user2","pass":"password2"}]}')```
+
+```
+ br=requests.post('http://devbox-jgreen-rlabs:3000/api/bulk/register',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}, data='{"users":[{"email":"user1@GU.com","name":"user1","pass":"password1"},{"email":"user2@GU.com","name":"user2","pass":"password2"}]}')
+```
 
 
 
