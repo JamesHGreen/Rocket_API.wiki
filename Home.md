@@ -514,7 +514,7 @@ returns json:
 use list private/public rooms to acquire room id, list users to acquire user name
 
 ```
-adduser1 = requests.post('http://devbox-jgreen-rlabs:3000/api/addUser', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"room":"QJXqxrqazNGYNNwPt","username":"jeff"}')
+adduser1 = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/addUser', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"room":"QJXqxrqazNGYNNwPt","username":"jeff"}')
 ```
 
 returns json: ```{u'status': u'success', u'username': u'james', u'rid': u'8tyamtuaEtDLBeAGj'}```
