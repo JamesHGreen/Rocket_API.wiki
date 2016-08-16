@@ -525,7 +525,7 @@ returns json: ```{u'status': u'success', u'username': u'james', u'rid': u'8tyamt
 remove room takes data name and room _id (data='{"name":"room _id"}')   
 
 ```
-remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
+remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/v1/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
 ```
 
 
