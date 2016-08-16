@@ -528,7 +528,6 @@ remove room takes data name and room _id (data='{"name":"room _id"}')
 remove=requests.delete('http://devbox-jgreen-rlabs:3000/api/v1/bulk/removeGroup',headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":["NGhzmWK6sk5CDPpDb"]}')
 ```
 
-
 returns json: ```{u'status': u'success', u'ids': [1, 1, 1]}```
 
 
@@ -537,7 +536,7 @@ returns json: ```{u'status': u'success', u'ids': [1, 1, 1]}```
 room name must be uri encoded before being sent in API call.
 
 ```
-    id = requests.get('http://devbox-jgreen-rlabs:3000/api/%23bob(**%23bob=uri encoded room name=#bob**)/roomIntgrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
+    id = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/roomIntgrations.id/%23bob(**%23bob=uri encoded room name=#bob**)/list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'})
 ```
 
 
@@ -583,7 +582,7 @@ returns all integration for room id:
 
 ### <b>list all integrations</b>
 
-    id = requests.get('http://devbox-jgreen-rlabs:3000/api/roomIntegrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}
+    id = requests.get('http://devbox-jgreen-rlabs:3000/api/v1/roomIntegrations', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'}
 
 use "print json.dumps(id.json(), indent=4) for a structured print out.
 
@@ -630,16 +629,6 @@ use "print json.dumps(id.json(), indent=4) for a structured print out.
 
 ### <b>create outgoing integrations</b>
 
-
-    removeWebhook = requests.post('http://devbox-jgreen-rlabs:3000/api/removeOutgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"integrationId":["urZGY3fMNM2PdwW3j",”one or more _ids”]}')
-
-
-returns ```{u'status': u'success', u'deleted': [u'rt5YKMND5TTvc3R6J']}```
-
-
-
-### <b>remove outgoing integrations</b>
-
 Method for creating Integrations (webhooks).
 
 Pass it multiple urls to send out to multiple endpoints.
@@ -647,10 +636,19 @@ Pass it multiple urls to send out to multiple endpoints.
 authToken is the user authtoken from login.
 
 
-    webhook = requests.delete('http://devbox-jgreen-rlabs:3000/api/outgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox-jgreen-rlabs:8000/send","http://devbox-jgreen-rlabs:8000/send1","http://devbox-jgreen-rlabs:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
+    webhook = requests.delete('http://devbox-jgreen-rlabs:3000/api/v1/outgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox-jgreen-rlabs:8000/send","http://devbox-jgreen-rlabs:8000/send1","http://devbox-jgreen-rlabs:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
 
 
 returns ```{u'status': u'success'}```
+
+
+### <b>remove outgoing integrations</b>
+
+
+    removeWebhook = requests.post('http://devbox-jgreen-rlabs:3000/api/v1/removeOutgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"integrationId":["urZGY3fMNM2PdwW3j",”one or more _ids”]}')
+
+
+returns ```{u'status': u'success', u'deleted': [u'rt5YKMND5TTvc3R6J']}```
 
 
 ### <b>direct message room list</b>
