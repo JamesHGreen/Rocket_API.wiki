@@ -350,6 +350,8 @@ returns json: ```{u'success': True, u'channel': {u'usernames': [u'james'], u'nam
 
 ### <b>group list</b>
 
+list all group that a user belongs
+
 ```
 grouplist=requests.get('http://devbox:3000/api/v1/groups.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
 ```
@@ -457,8 +459,10 @@ returns:
 
 ### <b>list all groups</b>
 
+list all groups (in data base)
+
 ```
-prlist = requests.get('http://devbox:3000/api/v1/privateRooms.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
+group_list = requests.get('http://devbox:3000/api/v1/AllGroup.list', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'})
 ```
 
 returns json: 
