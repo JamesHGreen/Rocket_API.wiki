@@ -440,7 +440,7 @@ returns json: ```{u'user': {u'status': u'away', u'_id': u'5CudAzNnNYbwAQ99z'}}``
 list=requests.post('http://devbox:3000/api/v1/users.delete', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'0-AYN8lHncQfRIhArEX5deAakD4p_jMf--6QFwLISkr'}, data='{"userId":"f4XJwqDvLjyWKFHua"}')
 ```
 
-returns error on server TODO fix**
+returns ```{u'body': [{u'name': u'f4XJwqDvLjyWKFHua'}], u'success': True}```
 
 
 ### <b>groups create</b>
