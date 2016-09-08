@@ -643,8 +643,7 @@ authToken is the user authtoken from login.
     webhook = requests.post('http://devbox:3000/api/v1/outgoingWebhook', headers={'X-User-Id':'5CudAzNnNYbwAQ99z','X-Auth-Token':'HO7TJmbOq4h1skzDPgNXlsoGth4f3dGTJ5fzB8BgU8x'},data='{"name":"test", "userid":"5CudAzNnNYbwAQ99z", "authToken":"cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy", "enabled":true, "roomName":"test", "channel":"#room2", "urls":["http://devbox:8000/send","http://devbox:8000/send1","http://devbox:8000/send2"], "username":"james","avatar":null, "emoji":null, "alias":null, "triggerWords":[ ], "script":null , "scriptEnabled":false, "scriptCompiled":null, "scriptError":null}')
 
 
-returns ```{u'body': [{u'list': {u'username': u'james', u'name': u'test', u'script': None, u'userid': u'5CudAzNnNYbwAQ99z', u'enabled': True, u'auth': u'cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy', u'alias': None, u'avatar': None, u'urls': [u'http://devbox:8000/send', u'http://devbox:8000/send1', u'http://devbox:8000/send2'], u'scriptEnable': False, u'triggerWords': [], u'channel': u'#room4', u'emoji': None}}], u'success': True}
-```
+returns ```{u'body': [{u'list': {u'username': u'james', u'name': u'test', u'script': None, u'userid': u'5CudAzNnNYbwAQ99z', u'enabled': True, u'auth': u'cj7ufTK7YU7fQRCZcy-I2ohi35-AYrNH8wvoHkHV7Cy', u'alias': None, u'avatar': None, u'urls': [u'http://devbox:8000/send', u'http://devbox:8000/send1', u'http://devbox:8000/send2'], u'scriptEnable': False, u'triggerWords': [], u'channel': u'#room4', u'emoji': None}}], u'success': True}```
 
 
 ### <b>remove outgoing integrations</b>
